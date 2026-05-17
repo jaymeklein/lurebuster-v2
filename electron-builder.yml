@@ -1,0 +1,43 @@
+appId: com.lurebuster.v2
+productName: LureBuster
+copyright: Apache 2.0
+
+directories:
+  buildResources: resources
+  output: dist-electron
+
+files:
+  - '!src/**'
+  - '!*.config.*'
+  - '!.eslintrc*'
+  - '!README*'
+  - '!**/*.map'
+
+extraResources:
+  - from: resources/models
+    to: models
+    filter:
+      - '**/*'
+  - from: templates
+    to: templates
+    filter:
+      - '**/*.json'
+
+win:
+  target: nsis
+  icon: resources/icon.ico
+  artifactName: LureBuster-${version}-setup.exe
+
+mac:
+  target: dmg
+  icon: resources/icon.icns
+  artifactName: LureBuster-${version}.dmg
+
+linux:
+  target: AppImage
+  icon: resources/icon.png
+  artifactName: LureBuster-${version}.AppImage
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
